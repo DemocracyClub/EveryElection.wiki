@@ -39,13 +39,11 @@ By default this command will only set an `end_date` if the existing `end_date` i
 
 ## 2. Create a new `DivisionSet` and import the division names from the Electoral Change Order.
 
-When the ECO is made, we need to grab the new division names from the Electoral Change Order and import them into a new `DivisionSet`. To extract the division names from the ECO, find the link to the ECO on the LGBCE site and construct the XML link to the ward list. For example
+When the ECO is made, we need to grab the new division names from the Electoral Change Order and import them into a new `DivisionSet`. To extract the division names from the ECO, find the link to the ECO in https://github.com/DemocracyClub/boundary-data/blob/master/lgbce.json (in most cases) or on the LGBCE site (if Boundary Bot couldn't find it for us) and construct the XML link to the ward list. For example
 
 * ECO: http://www.legislation.gov.uk/uksi/2017/1315/contents/made
 * Ward list: http://www.legislation.gov.uk/uksi/2017/1315/schedule/1/made
 * XML link: https://www.legislation.gov.uk/uksi/2017/1315/schedule/1/made/data.xml
-
-**TODO** : get boundary bot to [find this for us](https://github.com/DemocracyClub/boundary-bot/issues/10)
 
 Use the [ECO parser](https://github.com/DemocracyClub/eco-parser) to extract the ward list from the XML. Hopefully this will mostly work, but check it. There may be cases that are not handled well. This tool is still [work in progress](https://github.com/DemocracyClub/eco-parser/issues).
 
