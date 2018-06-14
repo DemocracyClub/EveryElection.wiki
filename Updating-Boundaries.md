@@ -61,6 +61,7 @@ Check the file in QGIS and try the import locally using `manage.py import_lgbce 
 
 There are a few checks/possible pain points here:
 
+* If `import_lgbce` throws `ValueError: Expected 1 layer, found 2`, you've probably given it a zip with 2 sets of shapefiles (one for district wards and one for parishes). Make a new zip with only the district ward shapefiles and feed it that instead.
 * Sometimes Django/GDAL won't parse the shapefile. If so, use the old `ogr2ogr -skipfailures fixed_shapefile.shp corrupted_shapefile.shp` trick (classic).
 * The column with the ward names in it might not be called `name`. If so, pass the desired column name in with the `-n` param.
 * Usually the file will be `srid=27700`. This is the default, but do check it. If the file is `srid=4326`, pass that in with the `--srid` param.
