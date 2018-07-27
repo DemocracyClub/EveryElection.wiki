@@ -3,7 +3,7 @@ Sometimes we need to make changes to electoral organisations. These are generall
 When we create a new organisation, we also need to:
 
 * Create an `OrganisationGeography` record ([via /admin](https://elections.democracyclub.org.uk/admin/organisations/organisationgeography/))
-* Attach a boundary to that `OrganisationGeography` record (on the console)
+* Attach a boundary to that `OrganisationGeography` record ([on the console](https://github.com/DemocracyClub/EveryElection/wiki/Importing-a-single-boundary))
 * Create a `DivisionSet` if applicable ([via /admin](https://elections.democracyclub.org.uk/admin/organisations/organisationdivisionset/)) and add some divisions to it (on the console). Most organisations should have divisions but some (police areas, combined authorities) don't need them.
 * Create at least one `ElectedRole` object ([via /admin](https://elections.democracyclub.org.uk/admin/elections/electedrole/)). All organisations need at least one. Some organisations may have >1 `ElectedRole`s (e.g: councillor and mayor)
 
