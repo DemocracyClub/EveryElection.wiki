@@ -1,5 +1,3 @@
-# Updating Boundaries
-
 When a new boundary review is completed, [boundary bot](https://github.com/DemocracyClub/boundary-bot) should find it and [raise an issue](https://github.com/DemocracyClub/EveryElection/issues?q=is%3Aissue+author%3Apolling-bot-4000). Once that happens, there are 3 things we need to do in order to update Every Election.
 
 1. Set an end date on the previous `DivisionSet`.
