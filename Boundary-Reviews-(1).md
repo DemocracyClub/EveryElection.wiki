@@ -16,9 +16,7 @@ Generally we will store all of the materials relating to a boundary review in th
 
 **TODO** : get boundary bot to [create this for us](https://github.com/DemocracyClub/boundary-bot/issues/8)
 
-Most of the data we need for this process can be found in https://github.com/DemocracyClub/boundary-data/blob/master/lgbce.json but you will also need to find the 3-letter local auth code from the [local authority register](https://github.com/openregister/local-authority-data/tree/master/data). It is used at each stage of this process.
-
-**TODO** : can we get boundary bot to [find this for us](https://github.com/DemocracyClub/boundary-bot/issues/11)?
+Most of the data we need for this process can be found in https://github.com/DemocracyClub/boundary-data/blob/master/lgbce.json At each stage of this process, we will also need the 3-letter local auth code from the [local authority register](https://www.registers.service.gov.uk/registers/local-authority-eng/download). In most cases, Boundary Bot will be able to attach a `register_code` for us but occasionally it will be `null` and we'll have to find it manually.
 
 ## 1. Set an end date on the previous `DivisionSet`.
 
