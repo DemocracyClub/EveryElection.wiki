@@ -9,13 +9,13 @@
 
 Every Election has a number of associated S3 buckets:
 
-Production:
+### Production
 * `s3://notice-of-election` - for storing notice of election docs uploaded by users
 * `s3://ee-maps` - for storing GeoJSON/TopoJSON maps for each election group
 * `s3://lgbce-mirror` - for storing files relating to boundary changes/Electoral Change Orders
 * `s3://dc-ee-short-term-backups` - for storing database backups (to be imported by WDIV, WCIVF)
 
-Dev:
+### Dev
 * `s3://notice-of-election-dev` - dev/staging installs shove notice of election uploads in here
 
 ## Database Replication
