@@ -4,6 +4,7 @@
 * Deployment config/scripts live in https://github.com/DemocracyClub/ee_deploy
 * Static files are served from `/static` - they don't live on S3
 * EE may be deployed across multiple EC2 front-ends
+* Logs are at https://papertrailapp.com/groups/8169292/events
 
 ## S3 buckets
 
