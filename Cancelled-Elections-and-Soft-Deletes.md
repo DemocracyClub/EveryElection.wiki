@@ -1,6 +1,9 @@
 ## Cancelled Elections
 
-Sometimes an election is scheduled and then cancelled. Usually this is either because the election is uncontested so no poll is held, or because one of the candidates dies during the campaign period. Generally when an election is cancelled due to death of a candidate the same election is rescheduled a few weeks later.
+Sometimes an election is scheduled and then cancelled. Usually this is either because the election is uncontested so no poll is held, or because one of the candidates dies during the campaign period. Generally when an election is cancelled due to death of a candidate the same election is rescheduled a few weeks later. For example:
+
+- [local.forest-of-dean.newent-taynton.2019-05-02](https://elections.democracyclub.org.uk/elections/local.forest-of-dean.newent-taynton.2019-05-02/) was cancelled and replaced by another ballot
+- [local.wychavon.bretforton-and-offenham.2019-05-02](https://elections.democracyclub.org.uk/elections/local.wychavon.bretforton-and-offenham.2019-05-02/) was uncontested
 
 When this happens, we set the cancelled flag on the election via [/admin](https://elections.democracyclub.org.uk/admin). This means its still discoverable via the front end and other services that rely on the data can surface this information.
 
