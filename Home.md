@@ -10,6 +10,7 @@
   * [Deployment](https://github.com/DemocracyClub/EveryElection/wiki/Deployment)
   * [Election checklist](https://github.com/DemocracyClub/EveryElection/wiki/Election-checklist)
   * [Updating ONSPD](https://github.com/DemocracyClub/EveryElection/wiki/Updating-ONSPD)
+  * [Cancelled Elections and Soft Deletes](https://github.com/DemocracyClub/EveryElection/wiki/Cancelled-Elections-and-Soft-Deletes)
 
 ## 🌍 Ecosystem
 
