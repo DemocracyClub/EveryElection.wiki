@@ -59,6 +59,7 @@ There are a few checks/possible pain points here:
 
 * If `import_lgbce` throws `ValueError: Expected 1 layer, found 2`, you've probably given it a zip with 2 sets of shapefiles (one for district wards and one for parishes). Make a new zip with only the district ward shapefiles and feed it that instead.
 * Sometimes Django/GDAL won't parse the shapefile. If so, use the old `ogr2ogr -skipfailures fixed_shapefile.shp corrupted_shapefile.shp` trick (classic).
+* If `import_lgbce` throws `GDALException: Could not open the datasource`, it might be because the shapefiles are in a subdirectory inside the zipfile. `import_lgbce` expects to find the shapefiles in the root. If they are in a subdir, re-create the zip with the shapefiles in the root.
 * The column with the ward names in it might not be called `name`. If so, pass the desired column name in with the `-n` param.
 * Usually the file will be `srid=27700`. This is the default, but do check it. If the file is `srid=4326`, pass that in with the `--srid` param.
 * Sometimes there are actual mistakes in the shapefile (e.g: 2 polygons with the same ward name). These will require follow up with LGBCE to obtain corrected data.
