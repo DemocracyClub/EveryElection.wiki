@@ -12,7 +12,7 @@ There are 3 corresponding management commands to help us do this:
 
 Run them with `--help` for full list of switches etc
 
-Generally we will store all of the materials relating to a boundary review in the `lgbc-mirror` S3 bucket in under a key named `{slug}/{ECO name}` e.g: `east-devon/The East Devon (Electoral Changes) Order 2017/`. Slugs and ECO names can be found in https://github.com/DemocracyClub/boundary-data/blob/master/lgbce.json
+Generally we will store all of the materials relating to a boundary review in the `lgbce-mirror` S3 bucket in under a key named `{slug}/{ECO name}` e.g: `east-devon/The East Devon (Electoral Changes) Order 2017/`. Slugs and ECO names can be found in https://github.com/DemocracyClub/boundary-data/blob/master/lgbce.json
 
 **TODO** : get boundary bot to [create this for us](https://github.com/DemocracyClub/boundary-bot/issues/8)
 
