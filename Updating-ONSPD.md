@@ -10,10 +10,10 @@ The steps to do this are:
 
 * Run `manage.py import_onspd_remote https://ons-cache.s3.amazonaws.com/onspd/ONSPD_MAY_2018_UK.zip` locally to make sure it works.
 * In `ee_deploy/aws.yml` change the `instance_type` from "t3.small" to "m5.large".
-* In `ee_deploy/aws.yml` Increment `lcc_no` by one.
+* In `ee_deploy/aws.yml` Increment `lc_num` by one.
 * Set correct aws credentials and run the deploy (`ansible-playbook aws.yml -e replace_all=True`)
 * ssh in to the new machine and run `manage.py import_onspd_remote https://ons-cache.s3.amazonaws.com/onspd/ONSPD_MAY_2018_UK.zip`.
 * Change `instance_type` back to "t3.small"
-* In `ee_deploy/aws.yml` Increment `lcc_no` by one.
+* In `ee_deploy/aws.yml` Increment `lc_num` by one.
 * deploy
-* Commit changes (this should just be the `lcc_no` increase) to `ee-deploy` repository.
+* Commit changes (this should just be the `lc_num` increase) to `ee-deploy` repository.
