@@ -4,4 +4,16 @@ Unfortunately we can't easily grab the zip straight from the ONS website any mor
 
 Then we can run `manage.py import_onspd_remote https://ons-cache.s3.amazonaws.com/onspd/ONSPD_MAY_2018_UK.zip` (for example) to import it. Downloading and unzipping that file requires more memory than a `t2.micro` has, so run it from a beefier instance.
 
-This can be done [without disrupting production traffic](https://github.com/DemocracyClub/EveryElection/pull/558).
+This can be done [without disrupting production traffic](https://github.com/DemocracyClub/EveryElection/pull/558)
+
+The steps to do this are:
+
+* Run `manage.py import_onspd_remote https://ons-cache.s3.amazonaws.com/onspd/ONSPD_MAY_2018_UK.zip` locally to make sure it works.
+* In `ee_deploy/aws.yml` change the `instance_type` from "t3.small" to "m5.large".
+* In `ee_deploy/aws.yml` Increment `lcc_no` by one.
+* Set correct aws credentials and run the deploy (`ansible-playbook aws.yml -e replace_all=True`)
+* ssh in to the new machine and run `manage.py import_onspd_remote https://ons-cache.s3.amazonaws.com/onspd/ONSPD_MAY_2018_UK.zip`.
+* Change `instance_type` back to "t3.small"
+* In `ee_deploy/aws.yml` Increment `lcc_no` by one.
+* deploy
+* Commit changes (this should just be the `lcc_no` increase) to `ee-deploy` repository.
