@@ -9,7 +9,7 @@ This can be done [without disrupting production traffic](https://github.com/Demo
 The steps to do this are:
 
 * Run `manage.py import_onspd_remote https://ons-cache.s3.amazonaws.com/onspd/ONSPD_MAY_2018_UK.zip` locally to make sure it works.
-* In `ee_deploy/aws.yml` change the `instance_type` from "t3.small" to "m5.large".
+* In `ee_deploy/aws.yml` change the `instance_type` from "t3.small" to "m5d.large" (basically something with more ram).
 * In `ee_deploy/aws.yml` Increment `lc_num` by one.
 * Set correct aws credentials and run the deploy (`ansible-playbook aws.yml -e replace_all=True`)
 * ssh in to the new machine and run `manage.py import_onspd_remote https://ons-cache.s3.amazonaws.com/onspd/ONSPD_MAY_2018_UK.zip`.
