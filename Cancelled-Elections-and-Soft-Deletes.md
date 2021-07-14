@@ -28,4 +28,4 @@ Only elections with the 'Approved' status are visible to `Elections.public_objec
 Some more things to consider when soft deleting elections:
 - Soft-deleting an election object which has children won't soft delete the children. For example, soft deleting the `parl.2019-12-12` would not soft delete the elections for each constituency - these would all need to be deleted individually. In this circumstance, the bulk soft delete admin action will be most useful.
 - In order to un-soft delete an election, you must create a new `ModerationHistory` event with an "approved" status.
-- After soft-deleting an election, the admin actions to alter the `current` status will still be available for these elections, however they will do nothing. See the note above above what makes an Election object visible in the API.
+- After soft-deleting an election, the admin actions to alter the `current` status will still be available for these elections, however they will do nothing. See the note above above what makes an Election object returned in the `Election.public_objects`.
