@@ -19,8 +19,13 @@ Sometimes we've accidentally approved an election that was never scheduled and s
 
 To do this, we add a [ModerationHistory event](https://elections.democracyclub.org.uk/admin/elections/moderationhistory/) with the status 'Deleted' via /admin to any applicable elections (including ballot, group etc). ModerationHistory is an append-only log, so we can only add history events.
 
-TODO: this [needs a better interface in /admin](https://github.com/DemocracyClub/EveryElection/issues/655), but it is a very rarely used feature so low priority.
+There is also an admin action to soft-delete elections in bulk. [This can be found in the Election admin](https://elections.democracyclub.org.uk/admin/elections/election/) and works in the same way other admin actions work. A `MorderationHistory` event with status of "Deleted" will be created for all elections selected.
 
 When we do this, the deleted election is no longer discoverable via the front end, but we can use an API query to find out about deleted elections. If we ever needed to un-delete an election, we could add another history event to the log with the status 'Approved'.
 
 Only elections with the 'Approved' status are visible to `Elections.public_objects`. See https://github.com/DemocracyClub/EveryElection/blob/cfe79ec3b8d5b9da057ff3f3b84f9ff5841e0749/every_election/apps/elections/managers.py#L52-L75
+
+Some more things to consider when soft deleting elections:
+- Soft-deleting an election object which has children won't soft delete the children. For example, soft deleting the `parl.2019-12-12` would not soft delete the elections for each constituency - these would all need to be deleted individually. In this circumstance, the bulk soft delete admin action will be most useful.
+- In order to un-soft delete an election, you must create a new `ModerationHistory` event with an "approved" status.
+- After soft-deleting an election, the admin actions to alter the `current` status will still be available for these elections, however they will do nothing. See the note above above what makes an Election object visible in the API.
