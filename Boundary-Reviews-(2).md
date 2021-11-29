@@ -7,6 +7,7 @@ After the first election using a new set of boundaries has happened, a BoundaryL
 ```
 manage.py boundaryline_backport_codes 2018-05-04 -u "http://parlvid.mysociety.org/os/bdline_gb-2018-05.zip"
 ```
+NB `2018-05-04` is the Friday after an election Thursday - which will be the start date for lot's of DivisionSets
 
 * Pass `--dry-run` to get a report of what it will do without commiting changes
 * Pass `-v 2` for extra debug info
