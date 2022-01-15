@@ -74,3 +74,4 @@ There are a few checks/possible pain points here:
 ```
 
 This doesn't have to be passed in with a command line argument. `import_lgbce` will just look for it automatically.
+* There might be some invalid geometries that get imported. If this is the case you probably won't know about till something breaks. Then they'll need to be fixed https://github.com/DemocracyClub/EveryElection/issues/1326
