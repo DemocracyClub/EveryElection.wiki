@@ -7,6 +7,7 @@ Local parties are often organised by parliamentary constituency. So it's useful 
 * `WHERE oo.divisionset_id = 25` should point at the latest parl divisionset 
 * `WHERE ee.poll_open_date = '2022-05-05'` should be the election date you're interested in.
 * The area calcs will be in m^2
+* `WHERE overlap_area > 10000` This threshold is probably too small, but I don't know what is right, so and it doesn't make the result set too large. Figured it was easier to create filters in a spreadsheet, based on the calculated values. 
 
 ```sql
 WITH elections AS (
