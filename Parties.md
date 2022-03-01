@@ -2,8 +2,11 @@
 
 Local parties are often organised by parliamentary constituency. So it's useful to map upcoming local elections to parliamentary constituencies.
 
-This query takes a long time (hours). 
-`WHERE oo.divisionset_id = 25` should point at the latest parl divisionset
+**Notes**
+* This query takes a long time (hours). 
+* `WHERE oo.divisionset_id = 25` should point at the latest parl divisionset 
+* `WHERE ee.poll_open_date = '2022-05-05'` should be the election date you're interested in.
+* The area calcs will be in m^2
 
 ```sql
 WITH elections AS (
