@@ -1,5 +1,7 @@
 Sometimes we need to make changes to electoral organisations. These are generally bespoke rather than following a cleanly defined repeatable process, so we manage them through https://elections.democracyclub.org.uk/admin/
 
+When creating new organisations, consider the slug that's going to be used in IDs. We [generally](https://github.com/DemocracyClub/EveryElection/issues/1358) avoid "the" in the slug.
+
 When we create a new organisation, we also need to:
 
 * Create an `OrganisationGeography` record ([via /admin](https://elections.democracyclub.org.uk/admin/organisations/organisationgeography/))
