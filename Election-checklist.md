@@ -11,8 +11,6 @@ During a major election cycle:
 ## Disable election radar
 EveryElection scrapes council websites for new notices of election. When we know about scheduled elections the scraper is a) pointless and b) will spam slack with notifications.
 
-See https://github.com/DemocracyClub/EveryElection/wiki/Election-checklist
-
 To disable, comment out these lines 
 
 https://github.com/DemocracyClub/EveryElection/blob/master/cdk_stacks/stacks/command_runner.py#L57-L61
