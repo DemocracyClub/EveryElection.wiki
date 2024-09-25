@@ -13,7 +13,7 @@ There are 3 corresponding management commands to help us do this:
 
 Run them with `--help` for full list of switches, etc.
 
-Generally we will store all of the materials relating to a boundary review in the `lgbce-mirror` S3 bucket in under a key named `{slug}/{ECO name}` e.g: `east-devon/The East Devon (Electoral Changes) Order 2017/`.
+Generally we will store all of the materials relating to a boundary review in the `ee.boundary-reviews.production` S3 bucket under a key named `{slug}/{ECO name}` e.g: `east-devon/The East Devon (Electoral Changes) Order 2017/` (Some old boundary review material are stored in the legacy `lgbce-mirror` and need to be copied over).
 
 **TODO** : get boundary bot to [create this for us](https://github.com/DemocracyClub/boundary-bot/issues/8)
 
@@ -186,12 +186,12 @@ import argparse
 from pathlib import Path
 
 LGBCE_MIRROR_DIR = Path(
-   "/path/to/local-mirror" # Make sure to change this to your local mirror path
+   "/path/to/ee.boundary-reviews.production-mirror" # Make sure to change this to your ee.boundary-reviews.production mirror path
 )
 
-parser = argparse.ArgumentParser(description="Pass name of council in lgbce mirror.")
+parser = argparse.ArgumentParser(description="Pass name of council in ee.boundary-reviews.production mirror.")
 parser.add_argument(
-   "council", metavar="C", type=str, help="Pass name of council in lgbce mirror dir"
+   "council", metavar="C", type=str, help="Pass name of council in ee.boundary-reviews.production mirror dir"
 )
 args = parser.parse_args()
 council_dir = LGBCE_MIRROR_DIR / args.council
