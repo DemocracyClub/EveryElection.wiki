@@ -59,12 +59,14 @@ Here is an brief overview of the current process, followed by a step-by-step bre
     - \# of seats per ward (this can be spot checked)
     - Number of wards
     
-    Then confirm. This will save the files necessary to run the management commands to the S3 bucket. If you're using a local mirror you;ll have to sync it to check them out.
+    Then click confirm. This will save the files necessary to run the management commands to the S3 bucket. If you're using a local mirror you'll have to sync it to check them out.
     #### Troubleshooting:
     - No boundaries_url:
 
         Sometimes boundary bot fails to parse `boundaries_url` for the review, which means the `write to S3` button won't appear. You might be able find the link to the mapping file on the LGBCE site and save it to the BR record, but sometimes the LGBCE hasn't published it so you'll need to either contact them and ask, or check this [ARCGIS feature server](https://services5.arcgis.com/F6GVRyx2cmmxgZzd/arcgis/rest/services/).
+    - Formatting that breaks the parser
 
+        Some legislation (e.g. [Suffolk](https://www.legislation.gov.uk/uksi/2022/823/contents/made)) has unusual formatting that causes boundary bot's parser to fail. Unfortunately, the solution in these cases is to manually make the csvs and upload them, plus the mapping file, to S3. Once those files are in place, you can continue following this wiki. For instructions on how to make those files see this previous version of the page: [b9f914d](https://github.com/DemocracyClub/EveryElection/wiki/Boundary-Reviews-(1)/b9f914d3238c8a0d007f1173133fe5f478aea6a2)
 4. Write and test management commands:
 
     You can manually write the management commands using this template:
