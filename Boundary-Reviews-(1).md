@@ -124,9 +124,17 @@ Here is an brief overview of the current process, followed by a step-by-step bre
               - Sometimes there are actual mistakes in the shapefile (e.g: 2 polygons with the same ward name). These will require follow up with LGBCE to obtain corrected data.
               - There might be some invalid geometries that get imported. If this is the case you probably won't know about till something breaks. Then they'll need to be fixed https://github.com/DemocracyClub/EveryElection/issues/1326
 ### Finishing
-Once you've got 3 working commands, copy and paste them on the BR asana card as a comment and mark the asana card as 'Ready for Prod'.
+Once you've got 3 working commands, you can SSH into production to run them. Make sure to check that they've worked by following along on the live site. You can check the geometry in QGIS by using this query on the production database:
 
-Potential **TODO**: Include instructions for how to run commands on prod
+```sql
+SELECT ods.id, od.id as div_id, dg.geography 
+FROM organisations_organisationdivisionset ods 	
+    JOIN organisations_organisationdivision od ON ods.id = od.divisionset_id 
+    JOIN organisations_divisiongeography dg ON od.id = dg.division_id 
+WHERE ods.id = 123;
+```
+
+Potential **TODO**: Include instructions to dev handbook for how to run commands on prod and how to connect prod db in qgis 
 
 ## Appendix
 
