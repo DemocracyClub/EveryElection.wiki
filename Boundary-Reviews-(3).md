@@ -4,6 +4,7 @@ Whoops. For whatever reason, we've got the wrong geographies assigned to some di
 
 # Triage Process
 
+## Fix the elections
 The first port of call is correcting the affected elections' `division_geography_id`. First, create a list of (`election_id`, `correct_division_geography_id`) tuples.
 
 Ex:
@@ -28,6 +29,8 @@ for election_id, geog_id in to_change:
 ```
 
 For this change to show up on downstream sites, we have to re-create the parquet files. (TODO: add link to this process). Because we de-normalise the `division_geography` on the election model, our sites should no longer be showing the bad boundaries after the parquet files are updated. However, we still need to correct the link between division and geography, otherwise future elections will be made with the same problem.
+
+## Fix the Database
 
 `DivisionGeography` and `OrganisationDivision` have a one-to-one relations, so to do any swapping around, we'll need to work around a few database constraints.
 
