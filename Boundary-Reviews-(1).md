@@ -43,7 +43,7 @@ Here is an brief overview of the current process, followed by a step-by-step bre
 * In every election admin, you should also be able to sort boundary reviews by 'Ready for Processing', although it's currently not working (**TODO**: fix)
 
 ### Local processing:
-1. Find the the boundary review (BR) record your processing via the admin list view of your local server (You'll also want to pull up the local org detail page as it's an easy way to confirm if the changes you'll make have worked.)
+1. Find the the boundary review (BR) record you're processing via the admin list view of your local server (You'll also want to pull up the local org detail page as it's an easy way to confirm if the changes you'll make have worked.)
 2. Read the legislation to find the effective date (make sure you're looking at the relevant articles) and set it for the BR record.
 
     In the example below the effect date is "the ordinary day of election of councillors in England" or 01/05/2025:
