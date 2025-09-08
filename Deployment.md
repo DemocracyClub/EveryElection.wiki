@@ -1,10 +1,10 @@
 # Deployment
 
 * Deployment stack is EC2/RDS/S3
-* Deployment config/scripts live in https://github.com/DemocracyClub/ee_deploy
+* Deployment config/scripts live this repo's `deploy` and `cdk_stacks` directories. 
 * Static files are served from `/static` - they don't live on S3
 * EE may be deployed across multiple EC2 front-ends
-* Logs are at https://papertrailapp.com/groups/8169292/events
+* Logs in AWS CloudWatch or Sentry. 
 
 ## S3 buckets
 
