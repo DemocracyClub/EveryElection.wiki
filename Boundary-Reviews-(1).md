@@ -23,9 +23,9 @@ At each stage of this process, we will also need the 3-letter local auth code fr
 
 
 ## First Time Setup
-- Add the following variable to your `local.py`:
+- Add the following variable to your `.env` file:
     ```python
-    LGBCE_BUCKET = "ee.boundary-reviews.production"
+    BOUNDARY_REVIEW_BUCKET = "ee.boundary-reviews.production"
     ```
 - Create [Materialized View](#Materialized-View) for use in QGIS
 - Sync a recent backup of the EE production database ([See Install](https://github.com/DemocracyClub/EveryElection/blob/master/INSTALL.md#set-up-database) for details)
