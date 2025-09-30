@@ -106,7 +106,9 @@ Here is an brief overview of the current process, followed by a step-by-step bre
         ```
         This doesn't have to be passed in with a command line argument. `import_lgbce` will just look for it automatically. Once the `name_map.json` is uploaded, you'll need to run `import_lgbce` again.
 
-        If successful, there will be no output. To verify it went well, you can use QGIS to check that the new `DivisionSet`'s geography 'looks' good - i.e. it's in the right place. It can be really hard to tell how the borders may have change so this is mostly just to make sure the divisions aren't obviously wrong. Be sure to refresh the materialized view before checking.
+        If successful, there will be no output. To verify it went well, you can use QGIS to check that the new `DivisionSet`'s geography 'looks' good - i.e. it's in the right place. It can be really hard to tell how the borders may have change so this is mostly just to make sure the divisions aren't obviously wrong. Be sure to refresh the materialized view before checking. 
+
+        Another way to check the new boundaries is to run `update_pmtiles` on the new division set to create a pmtiles file and inspecting the map on the division set detail page or at [pmtiles.io](https://pmtiles.io/).
 
         #### Troubleshooting:
           - `ValueError: Expected 1 layer, found 2`
@@ -133,6 +135,8 @@ FROM organisations_organisationdivisionset ods
     JOIN organisations_divisiongeography dg ON od.id = dg.division_id 
 WHERE ods.id = 123;
 ```
+
+Alternatively, you could run `update_pmtiles` on the newly created division set and inspect the boundaries on the division set detail page. You don't have to run `update_pmtiles` because it's scheduled to run every night, but since you're already SSHed into production, it's easy to do.
 
 Potential **TODO**: Include instructions to dev handbook for how to run commands on prod and how to connect prod db in qgis 
 
