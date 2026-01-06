@@ -25,6 +25,14 @@ When we do this, the deleted election is no longer discoverable via the front en
 
 Only elections with the 'Approved' status are visible to `Elections.public_objects`. See https://github.com/DemocracyClub/EveryElection/blob/cfe79ec3b8d5b9da057ff3f3b84f9ff5841e0749/every_election/apps/elections/managers.py#L52-L75
 
+If we created elections with the wrong boundaries and need to re-create them with the right boundaries (e.g: because we got trigger happy and created elections before processing a necessary boundary change) then soft-deleting is not enough because the new divisionset will usually re-use some names from the previous one. In this case, we need to:
+
+- Soft delete the elections
+- Wait for YNR to sync the deletes
+- Fully delete the election objects
+- Process the boundary change
+- Make the new election objects.
+
 Some more things to consider when soft deleting elections:
 - Soft-deleting an election object which has children won't soft delete the children. For example, soft deleting the `parl.2019-12-12` would not soft delete the elections for each constituency - these would all need to be deleted individually. In this circumstance, the bulk soft delete admin action will be most useful.
 - In order to un-soft delete an election, you must create a new `ModerationHistory` event with an "approved" status.
