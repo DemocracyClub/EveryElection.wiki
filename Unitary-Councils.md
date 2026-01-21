@@ -2,7 +2,19 @@ There are going to be more of these, so I thought I'd keep track of what I did f
 
 1. Go to https://github.com/mysociety/uk_local_authority_names_and_codes/ and suggest some new reg codes. They should be three capital letters, and be unique. [example issue](https://github.com/mysociety/uk_local_authority_names_and_codes/issues/17)
 
-2.
+2. Make the organisation, organisation geography and elected role. 
+There is a command for this: every_election/apps/organisations/management/commands/create_unitary_authority.py
+```shell
+python manage.py create_unitary_authority \
+      --official-name 'West Surrey Council' \
+      --common-name 'West Surrey' \
+      --identifier WSY \
+      --constituent-councils E07000209 E07000212 E07000213 E07000214 E07000216 E07000217 \
+      --slug west-surrey \
+      --start-date 2026-07-01
+```
+3. Make the divisions
+
 
 
 
