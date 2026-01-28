@@ -1,8 +1,11 @@
+# How to make a new Unitary Council in EveryElection
+
 There are going to be more of these, so I thought I'd keep track of what I did for the Surrey ones. 
 
-1. Go to https://github.com/mysociety/uk_local_authority_names_and_codes/ and suggest some new reg codes. They should be three capital letters, and be unique. [example issue](https://github.com/mysociety/uk_local_authority_names_and_codes/issues/17)
+## 1. Sort the reg codes
+Go to https://github.com/mysociety/uk_local_authority_names_and_codes/ and suggest some new reg codes. They should be three capital letters, and be unique. [example issue](https://github.com/mysociety/uk_local_authority_names_and_codes/issues/17)
 
-2. Make the organisation, organisation geography and elected role. 
+## 2. Make the organisation, organisation geography and elected role. 
 There is a command for this: every_election/apps/organisations/management/commands/create_unitary_authority.py
 ```shell
 python manage.py create_unitary_authority \
@@ -13,13 +16,47 @@ python manage.py create_unitary_authority \
       --slug west-surrey \
       --start-date 2026-07-01
 ```
-3. Make the divisions
+
+## 3. Make the divisions
+For the next command you will need to prepare a csv, and upload to s3. 
+Example here: `s3://ee.boundary-reviews.production/west-surrey/The Surrey (Structural Changes) Order 2026/divisions.csv`
+To make this I copied the schedule from the legislation, and then csvified it in my editor. 
+
+You also need the id (as in db pk).
+
+You can get this with:
+```shell
+uv run \
+    manage.py \
+    shell \
+    -c 'from organisations.models.organisations import Organisation; print(Organisation.objects.get(official_identifier="WSY").pk)'
+```
+
+Then you can run something like::
+
+```shell
+uv run python manage.py create_divisions_for_new_org \
+  -s 'west-surrey/The Surrey (Structural Changes) Order 2026/divisions.csv' \
+  --organisation 532 \
+  --division-type UTW \
+  --short-title "The Surrey (Structural Changes) Order 2026"
+```
+
+At this point you should see the organisation and divisionset with divisions on the frontend. 
+
+The final step is to build some pmtiles for it:
+
+```shell
+python manage.py update_pmtiles --divset-ids 842
+```
+
+## 4. Set end dates
+
+Set end dates on any organisations that are being replaced by the new Unitary Council. 
 
 
 
-
-
-#### 2022 Unitaries.
+## 2022 Unitaries
 
 It seems sensible to have a record of how these were made. I did this with a jupyter notebook, so I've copied the relevant bits here. The formatting is horrible, so might be easier to click edit and copy the source. 
 
