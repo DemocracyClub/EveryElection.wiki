@@ -58,6 +58,8 @@ Set end dates on any organisations that are being replaced by the new Unitary Co
 
 ## 2022 Unitaries
 
+The code here is probably superseded by the code in the two commands used above. 
+
 It seems sensible to have a record of how these were made. I did this with a jupyter notebook, so I've copied the relevant bits here. The formatting is horrible, so might be easier to click edit and copy the source. 
 
 <details><summary>Somerset</summary>
