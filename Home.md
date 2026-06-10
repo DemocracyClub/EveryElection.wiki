@@ -8,7 +8,6 @@
   * [Managing Organisations](https://github.com/DemocracyClub/EveryElection/wiki/Managing-Organisations)
   * [Importing a single boundary](https://github.com/DemocracyClub/EveryElection/wiki/Importing-a-single-boundary) from BoundaryLine
   * [Community Governance Reviews](https://github.com/DemocracyClub/EveryElection/wiki/Community-Governance-Reviews)
-  * [Local Gov Changes](https://trello.com/b/MConDlrg/local-gov-changes) - Trello board for keeping track of upcoming boundary work
 * Other
   * [Deployment](https://github.com/DemocracyClub/EveryElection/wiki/Deployment)
   * [Election checklist](https://github.com/DemocracyClub/EveryElection/wiki/Election-checklist)
