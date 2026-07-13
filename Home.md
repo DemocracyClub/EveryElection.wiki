@@ -8,6 +8,7 @@
   * [Managing Organisations](https://github.com/DemocracyClub/EveryElection/wiki/Managing-Organisations)
   * [Importing a single boundary](https://github.com/DemocracyClub/EveryElection/wiki/Importing-a-single-boundary) from BoundaryLine
   * [Community Governance Reviews](https://github.com/DemocracyClub/EveryElection/wiki/Community-Governance-Reviews)
+  * [Welsh Community Reviews ](https://github.com/DemocracyClub/EveryElection/wiki/Welsh-Community-Reviews)
 * Other
   * [Deployment](https://github.com/DemocracyClub/EveryElection/wiki/Deployment)
   * [Election checklist](https://github.com/DemocracyClub/EveryElection/wiki/Election-checklist)
