@@ -6,7 +6,7 @@ Some of these will appear in slack from our legislation.gov.uk scraper, but, unf
 
 ## Data
 
-With LGBCE Community Reviews, we can't process them until after their effective date, because there is no easy way to get the new boundaries, until they're published in BoundaryLine. However, for Welsh Community Reviews, it seems that the DBCC has a copy of the new wards shapefiles, even if DBCC didn't do the review themselves. We've also found that if we ask nicely, they'll send us that shapefile. This arrangement may not last, but, for now, if we can get a shapefile, then we can process a completed DBCC Community Review as outlined in the following section.
+With LGBCE Community Reviews, we can't process them until after their effective date, because there is no easy way to get the new boundaries, until they're published in BoundaryLine. However, for Welsh Community Reviews, it seems that the DBCC has a copy of the new wards shapefiles, even if DBCC didn't do the review themselves. In this situation, they don't publish them but we've found that if we ask nicely, they'll send us that shapefile. This arrangement may not last, but, for now, if we can get a shapefile, then we can process a completed DBCC Community Review before the first election using the new boundaries, as outlined in the following section.
 
 ## Process
 
