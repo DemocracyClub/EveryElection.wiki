@@ -2,7 +2,7 @@ Welsh Community Reviews are the equivalent of Community Governance Reviews for W
 
 ## Discovery
 
-Some of these will appear in slack from our legislation.gov.uk scraper, but, unfortunately, not all of them. Our current understanding is if a community review was conducted out by the council rather than the DBCC, then legislation.gov.uk will not publish them (We could potentially scrape https://www.dbcc.gov.wales/reviews, but this may or may not be worth the effort). Once we've discovered a Community Review, the main thing we're interested in whether or not it includes "consequential changes". If it does, then we should try and process it.
+Some of these will appear in slack from our legislation.gov.uk scraper, but, unfortunately, not all of them. Our current understanding is if a community review was conducted by the council rather than the DBCC, then legislation.gov.uk will not publish them (We could potentially scrape https://www.dbcc.gov.wales/reviews, but this may or may not be worth the effort). Once we've discovered a Community Review, the main thing we're interested in whether or not it includes "consequential changes". If it does, then we should try and process it.
 
 ## Data
 
